@@ -599,6 +599,31 @@ Usage: validate [options] &lt;csv-path&gt; &lt;csv-schema-path&gt;
 				</p>
             </div>
 			<div>
+				<h2 id="identifier-example">A Small Identifier Validation Example</h2>
+				<p>This example does not need any additional files or path substitutions.
+					Download the <a href="https://spreadsheettoapp.ai/examples/csv-workbook-identifier-handoff.csv">five-row example CSV</a>
+					and save it as <code>identifier-example.csv</code>. The data are fictional. The
+					identifiers <code>001</code> and <code>1</code> belong to different records,
+					as do <code>010</code> and <code>10</code>.</p>
+				<p>Save the following schema as <code>identifier-example.csvs</code>:</p>
+				<pre>version 1.2
+@totalColumns 3
+ExternalID: regex("[0-9]+") unique
+Label: notEmpty
+Quantity: regex("[0-9]+")</pre>
+				<p>Validate the CSV with the schema using the GUI, or pass the CSV path
+					and then the schema path to the command-line validator. The original file
+					passes these rules: its five identifier strings are unique.</p>
+				<p>Make a copy of the CSV and replace the identifiers <code>001</code> and
+					<code>010</code> with <code>1</code> and <code>10</code>, respectively.
+					The new file has the same five rows and quantity values, but validation
+					fails the <code>unique</code> rule for the duplicated identifiers.
+					This illustrates why row count alone is not sufficient when checking a
+					CSV that has been imported into a spreadsheet and exported again.
+					These rules cannot detect all changes to otherwise valid unique
+					identifiers; compare them with the original CSV as well.</p>
+			</div>
+			<div>
 				<h2 id="example-schemas">Example CSV Schemas</h2>
 				<p>
 					More example of schemas can be found here <a href="https://github.com/digital-preservation/csv-schema/tree/master/example-schemas">Example Schemas</a>,
